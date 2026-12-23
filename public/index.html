@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ZapDesk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ZapDesk - Central de Atendimento e Vendas">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#008069">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZapDesk">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{box-sizing:border-box;--bg:#f7f8f8;--card:#fff;--tx:#10231a;--mu:#6b7c73;--bd:#e9edef;--g:#00a884;--gd:#008069;--hd:#008069;--rd:#e5484d;--am:#f59e0b;color-scheme:light;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--card:#16211b;--tx:#e8f1ec;--mu:#8fa398;--bd:#243229;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1511;--card:#16211b;--tx:#e8f1ec;--mu:#8fa398;--bd:#243229;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{padding:12px 16px;display:flex;align-items:center;gap:10px;background:var(--hd);color:#fff}
+.logo{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;font-weight:800;position:relative;cursor:pointer}.logo.np::after{content:'+';position:absolute;right:-2px;bottom:-2px;width:15px;height:15px;border-radius:50%;background:#fff;color:var(--gd);font-size:13px;line-height:15px;text-align:center;font-weight:700}
+h1{font-size:19px;margin:0;flex:1}h1 small{display:block;font-size:11px;font-weight:400;color:rgba(255,255,255,.8)}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px}
+nav{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;padding:6px 8px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{margin:0!important}nav button.on{color:var(--gd);background:rgba(18,183,106,.12);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(16,35,26,.04),0 6px 18px rgba(16,35,26,.04)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .card{margin:0}
+.k{font-size:11px;color:var(--mu)}.v{font-size:22px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;min-height:48px}.row .t{flex:1;min-width:0}.row b,.row i{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}.row i{font-size:12px;color:var(--mu)}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(18,183,106,.15);color:var(--gd);white-space:nowrap}.badge.w{background:rgba(245,158,11,.18);color:#b45309}.badge.r{background:rgba(229,72,77,.15);color:var(--rd)}
+.bar{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:8px}.bar div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px}.bl{display:flex;gap:6px;font-size:10px;color:var(--mu)}.bl span{flex:1;text-align:center}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;margin:4px 0 10px}
+label{font-size:12px;color:var(--mu)}
+.btn{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--g);color:#fff;font-weight:600;min-height:44px}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:var(--rd)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0}.chips button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:13px;padding:7px 12px;border-radius:99px}.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.top{display:flex;gap:8px}.top input{margin:0}.top .btn{flex:0 0 auto}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:20}.sheet>div{background:var(--card);width:100%;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.acts .btn{flex:1}
+.empty{text-align:center;color:var(--mu);padding:36px 12px}.empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
+.tip{font-size:12px;color:var(--mu)}.gm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gm button{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:16px 6px;font:inherit;font-size:12px;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:8px}.gm span{margin:0!important;color:var(--gd)}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th{text-align:left;color:var(--mu);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--bd)}td{padding:9px 4px;border-bottom:1px solid var(--bd)}td:last-child,th:last-child{text-align:right}tr:last-child td{border-bottom:0}.warn{border-color:var(--am)}.done{text-decoration:line-through;opacity:.55}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14201a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:30;display:none}
+.np{font-size:13px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word}.nh{margin:16px 2px 2px;text-transform:uppercase;letter-spacing:.05em}.note{cursor:pointer;transition:transform .12s}.note:active{transform:scale(.99)}.nb{width:100%;font-size:16px;margin:4px 0 10px;display:flex;align-items:center;justify-content:center;gap:2px}.ok{color:var(--gd)}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 8h4l-4 5h4"/></svg></div><h1>ZapDesk<small>Central de Atendimento e Vendas</small></h1></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+const K='zapdesk.v1',DAY=864e5;
+const SEED=[['Primeiro contato','Olá! Aqui é da [empresa]. Vi que você nos procurou e fico feliz em ajudar. Como posso te atender?'],['Apresentação','Somos a [empresa] e trabalhamos com [produto/serviço]. Posso te enviar mais detalhes?'],['Orçamento','Segue o orçamento conforme conversamos. Qualquer ajuste, é só me falar!'],['Acompanhamento','Oi! Passando para saber se você conseguiu avaliar nosso orçamento. Posso ajudar com alguma dúvida?'],['Pós-venda','Obrigado pela compra! Ficou tudo certo? Estou à disposição se precisar de algo.'],['Recuperação de clientes','Faz um tempo que não nos falamos. Temos novidades que podem te interessar. Quer saber mais?'],['Objeções','Entendo sua preocupação com o valor. Posso te mostrar opções que se encaixem melhor no seu orçamento?'],['Atendimento','Recebi sua mensagem e já estou verificando. Retorno em instantes.']];
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){try{S=JSON.parse(localStorage.getItem(K+'.bak'))}catch(x){}}
+if(!S||!S.clients)S={clients:[],tickets:[],quotes:[],sales:[],tasks:[],replies:SEED.map(([c,t],i)=>({id:'s'+i,cat:c,titulo:c,texto:t,fav:''})),cfg:{qd:3,td:2}};
+S.prof=S.prof||{};S.notes=S.notes||[];delete S.chat;
+const save=()=>{try{const j=JSON.stringify(S);localStorage.setItem(K,j);if(!save.b||Date.now()-save.b>6e5){localStorage.setItem(K+'.bak',j);save.b=Date.now()}}catch(e){toast('Não foi possível salvar. Faça um backup agora e libere espaço.')}};
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10),now=()=>Date.now();
+const today=()=>new Date(now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const money=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fd=d=>d?new Date(d+(String(d).length==10?'T12:00':'')).toLocaleDateString('pt-BR'):'';
+const cl=id=>S.clients.find(c=>c.id==id),cn=id=>(cl(id)||{}).nome||'Sem cliente';
+const tot=r=>(+r.valor||0)*(1-(+r.desc||0)/100);
+function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null)continue;if(k=='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}c.flat().forEach(x=>e.append(x==null||x===false?'':x));return e}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)}
+const P={note:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',pin:'<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/>',tickets:'<path d="M4 5h16v11H9l-5 4z"/>',quotes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',sales:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',tasks:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',replies:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cfg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',rep:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',};
+const ic=n=>{const s=h('span',{style:'display:inline-flex;vertical-align:middle;margin-right:8px'});s.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';return s};
+const PR=['Normal','Alta','Baixa'];
+const qFlag=r=>['Enviado','Aguardando resposta'].includes(r.status)&&((r.validade&&r.validade<today())||now()-(r.upd||r.created)>=S.cfg.qd*DAY);
+const tFlag=r=>r.status=='Aguardando cliente'&&now()-(r.upd||r.created)>=S.cfg.td*DAY;
+const late=r=>!r.done&&r.data&&r.data<today();
+const wa=(id,msg)=>{const p=((cl(id)||{}).telefone||'').replace(/\D/g,'');if(!p){toast('Cliente sem telefone');return}open('https://wa.me/'+(p.length<=11?'55'+p:p)+(msg?'?text='+encodeURIComponent(msg):''),'_blank')};
+const M={
+clients:{t:'Clientes',s:'Cliente',ic:'👥',f:[['nome','Nome','text',1],['telefone','Telefone','tel'],['email','E-mail','email'],['empresa','Empresa','text'],['obs','Observações','area']],row:r=>({t:r.nome,s:[r.telefone,r.empresa].filter(Boolean).join(' · ')||'Sem telefone'}),emp:'Cadastre seu primeiro cliente para começar a registrar atendimentos e vendas.'},
+tickets:{t:'Atendimentos',s:'Atendimento',ic:'💬',f:[['client','Cliente','sel',1,'clients'],['assunto','Assunto','text',1],['status','Status','sel',0,['Novo','Em atendimento','Aguardando cliente','Concluído']],['prio','Prioridade','sel',0,PR],['hist','Histórico de mensagens e notas internas','log']],row:r=>({t:r.assunto,s:cn(r.client)+' · '+r.prio,b:r.status,c:tFlag(r)?'r':r.status=='Concluído'?'':'w',x:tFlag(r)?'Sem retorno: sugira um acompanhamento':''}),filt:[['Todos',()=>1],...['Novo','Em atendimento','Aguardando cliente','Concluído'].map(s=>[s,r=>r.status==s])],emp:'Registre um atendimento para acompanhar a conversa com o cliente.'},
+quotes:{t:'Orçamentos',s:'Orçamento',ic:'📄',f:[['client','Cliente','sel',1,'clients'],['itens','Produtos ou serviços','area',1],['qtd','Quantidade','num',0,0,'1'],['valor','Valor total antes do desconto (R$)','num',1],['desc','Desconto (%)','num'],['validade','Validade','date'],['status','Status','sel',0,['Em elaboração','Enviado','Aguardando resposta','Aprovado','Recusado']],['obs','Observações','area']],row:r=>({t:cn(r.client)+' · '+money(tot(r)),s:r.itens,b:r.status,c:qFlag(r)?'r':r.status=='Aprovado'?'':'w',x:qFlag(r)?'Pendente: faça um acompanhamento com o cliente':''}),filt:[['Todos',()=>1],...['Em elaboração','Enviado','Aguardando resposta','Aprovado','Recusado'].map(s=>[s,r=>r.status==s])],emp:'Crie um orçamento. Quando for aprovado, vira venda com um toque.'},
+sales:{t:'Vendas',s:'Venda',ic:'💰',f:[['client','Cliente','sel',1,'clients'],['itens','Produtos ou serviços','area',1],['valor','Valor (R$)','num',1],['desc','Desconto (%)','num'],['pag','Forma de pagamento','sel',0,['Pix','Dinheiro','Cartão de crédito','Cartão de débito','Boleto','Transferência']],['data','Data','date',1,0,'today']],row:r=>({t:cn(r.client),s:r.itens+' · '+r.pag+' · '+fd(r.data),b:money(tot(r))}),emp:'Registre sua primeira venda. O painel atualiza sozinho.'},
+tasks:{t:'Tarefas',s:'Tarefa',ic:'✅',f:[['titulo','Título','text',1],['client','Cliente (opcional)','sel',0,'clients'],['data','Data','date'],['prio','Prioridade','sel',0,PR],['desc','Descrição','area']],row:r=>({t:r.titulo,s:[fd(r.data),r.client&&cn(r.client)].filter(Boolean).join(' · '),b:late(r)?'Atrasada':r.prio,c:late(r)?'r':r.prio=='Alta'?'w':''}),filt:[['Pendentes',r=>!r.done],['Atrasadas',late],['Concluídas',r=>r.done]],emp:'Crie tarefas e lembretes de acompanhamento para não perder oportunidades.'},
+replies:{t:'Respostas',s:'Resposta rápida',ic:'⚡',f:[['cat','Categoria','sel',0,['Primeiro contato','Apresentação','Atendimento','Orçamento','Acompanhamento','Pós-venda','Recuperação de clientes','Objeções']],['titulo','Título','text',1],['texto','Mensagem','area',1]],row:r=>({t:(r.fav?'★ ':'')+r.titulo,s:r.texto}),filt:[['Todas',()=>1],['Favoritas',r=>r.fav],...['Primeiro contato','Apresentação','Atendimento','Orçamento','Acompanhamento','Pós-venda','Recuperação de clientes','Objeções'].map(s=>[s,r=>r.cat==s])],emp:'Crie mensagens prontas para responder mais rápido.'}
+};
+let view='home',q='',fi=0,per=30;
+const NAV=[['home','Início','home'],['notes','Anotações','note'],...Object.keys(M).map(k=>[k,M[k].t,k]),['rep','Relatórios','rep'],['prof','Perfil','user'],['cfg','Ajustes','cfg']];
+const MAIN=['home','notes','clients','sales'];
+function drawNav(){const n=$('#nav');n.replaceChildren(...NAV.filter(x=>MAIN.includes(x[0])).map(([k,l,i])=>h('button',{class:k==view?'on':'',onclick:()=>{view=k;q='';fi=0;draw()}},ic(i),l)),h('button',{class:MAIN.includes(view)?'':'on',onclick:menu},ic('grid'),'Mais'))}
+function menu(){const sh=h('div',{class:'sheet',onclick:e=>{if(e.target==sh)sh.remove()}});sh.append(h('div',{},h('b',{style:'display:block;margin-bottom:12px'},'Todas as seções'),h('div',{class:'gm'},NAV.filter(x=>!MAIN.includes(x[0])).map(([k,l,i])=>h('button',{onclick:()=>{sh.remove();view=k;q='';fi=0;draw()}},ic(i),l)))));document.body.append(sh)}
+function draw(){drawNav();const m=$('#m');m.replaceChildren();m.scrollTop=0;m.className='';(view=='home'?home:view=='cfg'?cfg:view=='notes'?notes:view=='prof'?prof:view=='rep'?rep:list)(m);head()}
+function list(m){const d=M[view];let items=S[view].slice().reverse();const f=d.filt&&d.filt[fi];
+m.append(h('div',{class:'top'},h('input',{placeholder:'Pesquisar...',value:q,oninput:e=>{q=e.target.value;rows()}}),h('button',{class:'btn',onclick:()=>form(view)},'+ Novo')));
+if(d.filt)m.append(h('div',{class:'chips'},d.filt.map(([l],i)=>h('button',{class:i==fi?'on':'',onclick:()=>{fi=i;draw()}},l))));
+const box=h('div');m.append(box);
+function rows(){const qq=q.toLowerCase();let it=items.filter(r=>(!f||f[1](r))&&(!qq||(JSON.stringify(r)+cn(r.client)).toLowerCase().includes(qq)));
+if(view=='tasks')it.sort((a,b)=>(a.data||'9')>(b.data||'9')?1:-1);
+box.replaceChildren(...(it.length?it.map(r=>item(r)):[h('div',{class:'empty'},h('b',{},S[view].length?'Nada encontrado':'Nada por aqui ainda'),S[view].length?'Tente outra busca ou filtro.':d.emp)]))}
+function item(r){const x=d.row(r);return h('div',{class:'card'+(x.x?' warn':'')},h('div',{class:'row',onclick:()=>form(view,r)},view=='tasks'?h('input',{type:'checkbox',checked:r.done?'':null,style:'width:24px;height:24px;margin:0',onclick:e=>{e.stopPropagation();r.done=!r.done;r.upd=now();save();draw()}}):null,h('div',{class:'t'+(r.done?' done':'')},h('b',{},x.t),h('i',{},x.s)),x.b?h('span',{class:'badge '+(x.c||'')},x.b):null,view=='replies'?[h('button',{class:'btn s',onclick:e=>{e.stopPropagation();copy(r.texto)}},'Copiar'),h('button',{class:'btn s',onclick:e=>{e.stopPropagation();open('https://wa.me/?text='+encodeURIComponent(r.texto),'_blank')}},'WhatsApp')]:null),x.x?h('div',{class:'tip'},x.x+(r.client?' · ':''),r.client?h('a',{href:'#',onclick:e=>{e.preventDefault();wa(r.client)}},'Abrir WhatsApp'):null):null)}
+rows()}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Mensagem copiada')}catch(e){toast('Não foi possível copiar')}}
+function form(k,r){const d=M[k],nw=!r;r=r?{...r}:{id:uid(),created:now()};const inp={};
+const sh=h('div',{class:'sheet',onclick:e=>{if(e.target==sh)sh.remove()}}),bx=h('div');sh.append(bx);
+bx.append(h('h2',{style:'margin:0 0 10px'},(nw?'Novo(a) ':'Editar ')+d.s.toLowerCase()));
+if(d.f.some(f=>f[4]=='clients')&&!S.clients.length)bx.append(h('div',{class:'tip'},'Dica: cadastre um cliente antes, na aba Clientes, para associá-lo aqui.'));
+d.f.forEach(([key,l,t,req,opt,def])=>{let el;
+if(t=='area'||t=='log')el=h('textarea',{rows:3});
+else if(t=='sel'){el=h('select');(opt=='clients'?[['','Selecione...'],...S.clients.map(c=>[c.id,c.nome])]:opt.map(o=>[o,o])).forEach(([v,x])=>el.append(h('option',{value:v},x)))}
+else el=h('input',{type:t=='num'?'number':t,step:t=='num'?'any':null,inputmode:t=='num'?'decimal':null});
+el.value=r[key]??(def=='today'?today():def||'');inp[key]=el;bx.append(h('label',{},l+(req?' *':'')),el);
+if(t=='log'){const a=h('input',{placeholder:'Nova mensagem ou nota...'});bx.append(h('div',{class:'top'},a,h('button',{class:'btn s',onclick:()=>{if(!a.value.trim())return;const s=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});el.value='['+s+'] '+a.value.trim()+'\n'+el.value;a.value=''}},'Registrar')))}});
+if(k=='clients'&&!nw){const c=id=>S[id].filter(x=>x.client==r.id).length;bx.append(h('div',{class:'tip'},'Histórico: '+c('tickets')+' atendimentos · '+c('quotes')+' orçamentos · '+c('sales')+' compras · '+c('tasks')+' tarefas'))}
+if(k=='replies'&&!nw)bx.append(h('button',{class:'btn s',onclick:()=>{r.fav=r.fav?'':'1';S.replies=S.replies.map(x=>x.id==r.id?{...x,fav:r.fav}:x);save();toast(r.fav?'Favoritada':'Removida das favoritas');draw()}},'Favoritar / desfavoritar'));
+const acts=h('div',{class:'acts'});bx.append(acts);
+if(!nw&&(k=='clients'))acts.append(h('button',{class:'btn s',onclick:()=>wa(r.id)},'WhatsApp'));
+if(!nw&&(k=='tickets'||k=='quotes')&&r.client)acts.append(h('button',{class:'btn s',onclick:()=>wa(r.client)},'WhatsApp'));
+if(!nw&&k=='quotes'&&r.status=='Aprovado'&&!r.sale)acts.append(h('button',{class:'btn',onclick:()=>{S.sales.push({id:uid(),created:now(),client:r.client,itens:r.itens,valor:r.valor,desc:r.desc,pag:'Pix',data:today(),from:r.id});r.sale=1;S.quotes=S.quotes.map(x=>x.id==r.id?{...x,sale:1}:x);save();sh.remove();toast('Venda criada a partir do orçamento');draw()}},'Converter em venda'));
+acts.append(h('button',{class:'btn',onclick:()=>{for(const[key,l,t,req]of d.f){const v=inp[key].value.trim?inp[key].value.trim():inp[key].value;if(req&&!v){toast('Preencha: '+l);inp[key].focus();return}if(t=='num'&&v&&+v<0){toast('Valor inválido: '+l);return}r[key]=v}
+r.upd=now();if(nw)S[k].push(r);else S[k]=S[k].map(x=>x.id==r.id?r:x);save();sh.remove();draw()}},'Salvar'));
+if(!nw){const del=h('button',{class:'btn d',onclick:()=>{if(del.dataset.c){S[k]=S[k].filter(x=>x.id!=r.id);save();sh.remove();draw();toast('Excluído')}else{del.dataset.c=1;del.textContent='Toque de novo para confirmar'}}},'Excluir');acts.append(del)}
+acts.append(h('button',{class:'btn s',onclick:()=>sh.remove()},'Cancelar'));
+document.body.append(sh)}
+function home(m){const from=per?now()-per*DAY:0,inP=x=>(x.created||0)>=from;
+const rv=S.sales.filter(s=>new Date((s.data||today())+'T12:00').getTime()>=from);const fat=rv.reduce((a,s)=>a+tot(s),0);
+const pend=S.quotes.filter(q=>['Em elaboração','Enviado','Aguardando resposta'].includes(q.status)),ap=S.quotes.filter(q=>q.status=='Aprovado').length;
+const tk=s=>S.tickets.filter(t=>t.status==s).length,od=S.tasks.filter(late);
+m.append(h('div',{class:'chips'},[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[0,'Tudo']].map(([v,l])=>h('button',{class:v==per?'on':'',onclick:()=>{per=v;draw()}},l))));
+const kp=(k,v)=>h('div',{class:'card'},h('div',{class:'k'},k),h('div',{class:'v'},v));
+m.append(h('div',{class:'grid'},kp('Faturamento',money(fat)),kp('Vendas',rv.length),kp('Clientes',S.clients.length),kp('Novos clientes',S.clients.filter(inP).length),kp('Em atendimento',tk('Em atendimento')+tk('Novo')),kp('Aguardando cliente',tk('Aguardando cliente')),kp('Concluídos',tk('Concluído')),kp('Orçamentos pendentes',pend.length),kp('Conversão de orçamentos',S.quotes.length?Math.round(ap/S.quotes.length*100)+'%':'—'),kp('Tarefas atrasadas',od.length)));
+const span=per||365,bs=span/6,bk=Array(6).fill(0);S.sales.forEach(s=>{const a=(now()-new Date((s.data||today())+'T12:00').getTime())/DAY;if(a<=span&&a>=-1)bk[Math.min(5,Math.max(0,5-Math.floor(a/bs)))]+=tot(s)});
+const mx=Math.max(...bk,1);m.append(h('div',{class:'card'},h('div',{class:'k'},'Evolução do faturamento'),h('div',{class:'bar'},bk.map(v=>h('div',{style:'height:'+Math.max(2,v/mx*100)+'%',title:money(v)}))),h('div',{class:'bl'},bk.map((_,i)=>h('span',{},fd(new Date(now()-(5-i)*bs*DAY).toISOString().slice(0,10)).slice(0,5))))));
+const al=[...(S.clients.length&&(!S.cfg.lb||now()-S.cfg.lb>7*DAY)?[['Faça um backup dos seus dados (Ajustes)','cfg']]:[]),...S.quotes.filter(x=>['Enviado','Aguardando resposta'].includes(x.status)&&x.validade&&x.validade>=today()&&new Date(x.validade+'T12:00')-now()<=2*DAY).map(x=>['Orçamento vence em breve: '+cn(x.client),'quotes']),...S.quotes.filter(qFlag).map(x=>['Orçamento sem retorno: '+cn(x.client),'quotes']),...S.tickets.filter(tFlag).map(x=>['Cliente sem retorno: '+cn(x.client),'tickets']),...od.map(x=>['Tarefa atrasada: '+x.titulo,'tasks'])];
+m.append(h('div',{class:'card'},h('b',{},'Próximos passos sugeridos'),al.length?al.slice(0,6).map(([t,v])=>h('div',{class:'row',onclick:()=>{view=v;draw()}},ic('alert'),t)):h('div',{class:'tip'},'Nada pendente. Quando houver orçamentos parados, atendimentos sem retorno ou tarefas atrasadas, eles aparecem aqui.')));
+const nx=S.tasks.filter(t=>!t.done&&t.data&&t.data>=today()).sort((a,b)=>a.data>b.data?1:-1).slice(0,3);
+m.append(h('div',{class:'card'},h('b',{},'Próximos acompanhamentos'),nx.length?nx.map(t=>h('div',{class:'row'},ic('cal'),fd(t.data)+' · '+t.titulo)):h('div',{class:'tip'},'Crie tarefas com data na aba Tarefas.')));
+if(!S.clients.length)m.append(h('div',{class:'tip',style:'text-align:center'},'Comece cadastrando um cliente na aba Clientes.'))}
+function dl(name,data){try{const u=URL.createObjectURL(new Blob([data],{type:name.endsWith('.csv')?'text/csv;charset=utf-8':'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Arquivo gerado: '+name)}catch(e){toast('Não foi possível gerar o arquivo')}}
+function csv(k){const d=M[k],hd=d.f.map(f=>f[1]),rows=S[k].map(r=>d.f.map(([key,,t,,o])=>'"'+String(o=='clients'?cn(r[key]):r[key]??'').replace(/"/g,'""')+'"').join(','));dl('zapdesk-'+k+'.csv','\ufeff'+[hd.map(x=>'"'+x+'"').join(','),...rows].join('\n'))}
+function cfg(m){
+m.append(h('div',{class:'card'},h('b',{},'Automações'),h('div',{class:'tip'},'Destacam itens parados. Nenhuma mensagem é enviada sozinha.'),h('label',{},'Orçamento sem atualização após (dias)'),h('input',{type:'number',min:1,value:S.cfg.qd,onchange:e=>{S.cfg.qd=Math.max(1,+e.target.value||3);save()}}),h('label',{},'Atendimento aguardando cliente após (dias)'),h('input',{type:'number',min:1,value:S.cfg.td,onchange:e=>{S.cfg.td=Math.max(1,+e.target.value||2);save()}})));
+m.append(h('div',{class:'card'},h('b',{},'Relatórios e backup'),h('div',{class:'acts'},Object.keys(M).filter(k=>k!='replies').map(k=>h('button',{class:'btn s',onclick:()=>csv(k)},'CSV '+M[k].t))),h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>{S.cfg.lb=now();save();dl('zapdesk-backup-'+today()+'.json',JSON.stringify(S))}},'Salvar backup'),h('label',{class:'btn s',style:'text-align:center;margin:0'},'Restaurar',h('input',{type:'file',accept:'.json',style:'display:none',onchange:e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.clients||!o.sales)throw 0;if(!confirm('Restaurar substitui os dados atuais deste aparelho. Continuar?')){e.target.value='';return}try{localStorage.setItem(K+'.prev',JSON.stringify(S))}catch(z){}S=Object.assign({clients:[],tickets:[],quotes:[],sales:[],tasks:[],replies:[],prof:{},notes:[],cfg:{qd:3,td:2}},o);save();draw();toast('Backup restaurado')}catch(x){toast('Arquivo de backup inválido')}})}})))));
+const stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+m.append(h('div',{class:'card'},h('b',{},'Instalar o aplicativo'),stand?h('div',{class:'tip'},'O ZapDesk já está instalado neste aparelho.'):[dip?h('button',{class:'btn',style:'width:100%;margin:8px 0',onclick:async()=>{dip.prompt();await dip.userChoice;dip=null;draw()}},'Instalar agora'):null,h('div',{class:'tip'},'Android (Chrome): menu de três pontos > Instalar app.'),h('div',{class:'tip'},'iPhone (Safari): botão Compartilhar > Adicionar à Tela de Início.'),h('div',{class:'tip'},'A instalação só funciona com o app hospedado em um endereço HTTPS.')],h('div',{class:'tip',style:'margin-top:8px'},'Versão '+APP_VER),h('button',{class:'btn s',onclick:upd},'Verificar atualização')));
+m.append(h('div',{class:'card'},h('b',{},'Situação dos recursos'),h('div',{class:'tip'},'• Dados: ficam salvos neste aparelho. Não há sincronização entre aparelhos. Faça backups.'),h('div',{class:'tip'},'• WhatsApp: abre conversas pelo link oficial wa.me. O app não envia mensagens sozinho.'),h('div',{class:'tip'},'• Avisos: aparecem dentro do app. Notificações no aparelho não estão disponíveis.')));
+m.append(h('div',{class:'card'},h('b',{},'Ajuda rápida'),h('div',{class:'tip'},'1. Cadastre seus clientes. 2. Registre atendimentos, orçamentos e vendas. 3. Orçamento aprovado vira venda com um toque. 4. O Início mostra o que precisa de atenção. 5. Use Anotações para guardar informações importantes. 6. Salve um backup toda semana.')));
+m.append(h('div',{class:'card'},h('b',{},'Tema'),h('div',{class:'acts'},['Automático','Claro','Escuro'].map((l,i)=>h('button',{class:'btn s',onclick:()=>{const r=document.documentElement;i?r.setAttribute('data-theme',i==1?'light':'dark'):r.removeAttribute('data-theme')}},l)))))}
+const LOGO=document.querySelector('.logo').innerHTML;
+function head(){const p=S.prof,l=$('.logo');if(p.foto){l.style.background='none';l.replaceChildren(h('img',{src:p.foto,style:'width:36px;height:36px;border-radius:50%;object-fit:cover'}))}else{l.style.background='';l.innerHTML=LOGO}l.classList.toggle('np',!p.foto);l.onclick=()=>{view='prof';draw()};l.title='Perfil e foto da empresa';$('h1').firstChild.textContent=p.nome||'ZapDesk'}
+const PF=[['nome','Nome da empresa'],['resp','Seu nome'],['tel','Telefone / WhatsApp','tel'],['email','E-mail','email'],['seg','Segmento (ex.: moda, serviços)'],['cidade','Cidade'],['insta','Site ou Instagram'],['horario','Horário de atendimento'],['sobre','Sobre a empresa','area']];
+function prof(m){const p=S.prof;let foto=p.foto||'';
+const av=h('div',{style:'width:96px;height:96px;border-radius:50%;background:var(--bd);margin:12px auto;display:grid;place-items:center;overflow:hidden;color:var(--mu)'});
+const show=()=>av.replaceChildren(foto?h('img',{src:foto,style:'width:100%;height:100%;object-fit:cover'}):ic('user'));show();
+const up=h('input',{type:'file',accept:'image/*',style:'display:none',onchange:e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.82);show()};im.onerror=()=>toast('Imagem inválida');im.src=rd.result};rd.readAsDataURL(f)}});
+const inps={};
+m.append(h('div',{class:'card',style:'text-align:center'},av,h('label',{class:'btn s',style:'display:inline-block;margin:0 4px'},'Trocar foto',up),h('button',{class:'btn s',onclick:()=>{foto='';show()}},'Remover')),h('div',{class:'card'},PF.map(([k,l,t])=>{const el=t=='area'?h('textarea',{rows:3}):h('input',{type:t||'text'});el.value=p[k]||'';inps[k]=el;return h('div',{},h('label',{},l),el)}),h('button',{class:'btn',style:'width:100%',onclick:()=>{const o={foto};PF.forEach(([k])=>o[k]=inps[k].value.trim());S.prof=o;save();head();toast('Perfil salvo')}},'Salvar perfil')))}
+const APP_VER='1.1.0';let dip,swr;
+function upd(){if(!swr)return toast('Atualização automática indisponível neste modo');swr.update().then(()=>toast('Verificação concluída. Se houver versão nova, ela abre na próxima vez.')).catch(()=>toast('Sem conexão para verificar'))}
+
+const NCATS=['Geral','Clientes','Vendas','Financeiro','Ideias','Importante'];
+const nnorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const fdt=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let nq='',ncat='Todas',nflush=null;
+function notes(m){
+const sort=S.cfg.nsort=='created'?'created':'upd';
+m.append(h('button',{class:'btn nb',onclick:()=>noteEd()},ic('note'),'Nova anotação'));
+m.append(h('input',{type:'search',placeholder:'Pesquisar por título ou conteúdo...',value:nq,oninput:e=>{nq=e.target.value;rows()}}));
+m.append(h('div',{class:'chips'},[['upd','Última edição'],['created','Data de criação']].map(([k,l])=>h('button',{class:k==sort?'on':'',onclick:()=>{S.cfg.nsort=k;save();draw()}},'Ordenar: '+l))));
+m.append(h('div',{class:'chips'},['Todas',...NCATS].map(c=>h('button',{class:c==ncat?'on':'',onclick:()=>{ncat=c;draw()}},c))));
+const box=h('div');m.append(box);
+const card=n=>h('div',{class:'card note',onclick:()=>noteEd(n.id)},h('div',{class:'row',style:'min-height:0;align-items:flex-start'},h('div',{class:'t'},h('b',{},n.title||'Sem título'),h('div',{class:'np'},n.body||'Sem conteúdo')),n.pin?ic('pin'):null),h('div',{class:'row',style:'min-height:0;margin-top:8px'},h('span',{class:'badge '+(n.cat=='Importante'?'r':n.cat=='Financeiro'?'w':'')},n.cat),h('i',{style:'flex:1;text-align:right'},(sort=='upd'?'Editada ':'Criada ')+fdt(n[sort]))));
+function rows(){const qq=nnorm(nq);const it=S.notes.filter(n=>(ncat=='Todas'||n.cat==ncat)&&(!qq||nnorm(n.title+' '+n.body).includes(qq))).sort((a,b)=>b[sort]-a[sort]);
+const pin=it.filter(n=>n.pin),rest=it.filter(n=>!n.pin);
+box.replaceChildren(...(it.length?[pin.length?h('div',{class:'k nh'},'Fixadas'):null,...pin.map(card),pin.length&&rest.length?h('div',{class:'k nh'},'Outras anotações'):null,...rest.map(card)].filter(Boolean):[h('div',{class:'empty'},h('b',{},S.notes.length?'Nada encontrado':'Nenhuma anotação ainda'),S.notes.length?'Tente outra busca ou categoria.':'Toque em Nova anotação para guardar ideias, combinados com clientes, lembretes de valores e o que for importante. Tudo é salvo sozinho.')]))}
+rows()}
+function noteEd(id){
+const ex=id&&S.notes.find(x=>x.id==id);let cur=ex?{...ex}:{id:uid(),title:'',body:'',cat:'Geral',pin:false,created:0,upd:0},timer=null,toasted=false;
+const sh=h('div',{class:'sheet',onclick:e=>{if(e.target==sh)fin()}}),bx=h('div',{style:'display:flex;flex-direction:column;min-height:72vh'});sh.append(bx);
+const ti=h('input',{placeholder:'Título',maxlength:120,style:'font-size:18px;font-weight:600;margin:0 0 8px'}),sel=h('select',{style:'margin:0 0 8px'},NCATS.map(c=>h('option',{value:c},c))),bd=h('textarea',{placeholder:'Escreva aqui. Salva sozinho.',style:'flex:1;min-height:40vh;margin:0 0 8px;resize:none'}),st=h('div',{class:'tip'}),meta=h('div',{class:'tip',style:'margin-bottom:10px'});
+ti.value=cur.title;bd.value=cur.body;sel.value=cur.cat;
+const info=()=>{meta.textContent=cur.created?'Criada em '+fdt(cur.created)+' · Editada em '+fdt(cur.upd):'Nova anotação'};
+const persist=q=>{clearTimeout(timer);const t=ti.value.trim(),b=bd.value;if(!cur.created&&!t&&!b.trim()&&!cur.pin)return false;
+cur.title=t;cur.body=b;cur.cat=sel.value;cur.upd=now();if(!cur.created)cur.created=cur.upd;
+const e=S.notes.find(x=>x.id==cur.id);if(e)Object.assign(e,cur);else S.notes.push({...cur});save();info();
+st.className='tip ok';st.textContent='Salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+if(!q&&!toasted){toasted=true;toast('Anotação salva')}return true};
+const queue=()=>{st.className='tip';st.textContent='Salvando...';clearTimeout(timer);timer=setTimeout(()=>persist(),600)};
+ti.oninput=bd.oninput=queue;sel.onchange=()=>persist();
+const pinB=h('button',{class:'btn s',onclick:()=>{cur.pin=!cur.pin;pinB.replaceChildren(ic('pin'),cur.pin?'Desafixar':'Fixar');persist()}},ic('pin'),cur.pin?'Desafixar':'Fixar');
+const delB=h('button',{class:'btn d',style:ex?'':'display:none',onclick:()=>{if(delB.dataset.c){clearTimeout(timer);S.notes=S.notes.filter(x=>x.id!=cur.id);save();nflush=null;sh.remove();draw();toast('Anotação excluída')}else{delB.dataset.c=1;delB.textContent='Toque de novo para excluir';setTimeout(()=>{delete delB.dataset.c;delB.textContent='Excluir'},4000)}}},'Excluir');
+function fin(){const w=persist(true);nflush=null;sh.remove();draw();if(w&&!toasted)toast('Anotação salva')}
+bx.append(h('div',{class:'row'},h('b',{style:'flex:1;font-size:17px'},ex?'Editar anotação':'Nova anotação'),h('button',{class:'btn',onclick:fin},'Concluir')),ti,sel,bd,st,meta,h('div',{class:'acts'},pinB,delB));
+info();nflush=()=>persist(true);document.body.append(sh);if(!ex)setTimeout(()=>ti.focus(),60)}
+addEventListener('pagehide',()=>{nflush&&nflush()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&nflush)nflush()});
+const tbl=(hd,rows)=>h('table',{},h('tr',{},hd.map(x=>h('th',{},x))),rows.length?rows.map(r=>h('tr',{},r.map(x=>h('td',{},x)))):h('tr',{},h('td',{colspan:hd.length,style:'color:var(--mu);text-align:center'},'Sem dados ainda')));
+const sec=(t,tb)=>h('div',{class:'card'},h('b',{},t),tb);
+function rep(m){const from=per?now()-per*DAY:0,sv=S.sales.filter(s=>new Date((s.data||today())+'T12:00').getTime()>=from),f=a=>a.reduce((x,s)=>x+tot(s),0);
+const grp=(arr,fn)=>{const o={};arr.forEach(x=>{const k=fn(x)||'-';(o[k]=o[k]||[]).push(x)});return Object.entries(o)};
+m.append(h('div',{class:'chips'},[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[0,'Tudo']].map(([v,l])=>h('button',{class:v==per?'on':'',onclick:()=>{per=v;draw()}},l))));
+m.append(sec('Resumo do período',tbl(['Indicador','Valor'],[['Faturamento',money(f(sv))],['Vendas',sv.length],['Ticket médio',money(sv.length?f(sv)/sv.length:0)],['Novos clientes',S.clients.filter(c=>c.created>=from).length],['Atendimentos abertos',S.tickets.filter(x=>x.created>=from).length],['Orçamentos criados',S.quotes.filter(x=>x.created>=from).length]])));
+m.append(sec('Faturamento por mês',tbl(['Mês','Vendas','Total'],grp(sv,s=>(s.data||today()).slice(0,7)).sort((a,b)=>a[0]<b[0]?1:-1).map(([k,a])=>[k.slice(5)+'/'+k.slice(0,4),a.length,money(f(a))]))));
+m.append(sec('Por forma de pagamento',tbl(['Forma','Vendas','Total'],grp(sv,s=>s.pag).map(([k,a])=>[k,a.length,money(f(a))]))));
+m.append(sec('Melhores clientes',tbl(['Cliente','Compras','Total'],grp(sv,s=>cn(s.client)).sort((a,b)=>f(b[1])-f(a[1])).slice(0,5).map(([k,a])=>[k,a.length,money(f(a))]))));
+m.append(sec('Orçamentos por status',tbl(['Status','Qtd','Valor'],grp(S.quotes,x=>x.status).map(([k,a])=>[k,a.length,money(f(a))]))));
+m.append(sec('Atendimentos por status',tbl(['Status','Qtd'],grp(S.tickets,x=>x.status).map(([k,a])=>[k,a.length]))));
+m.append(h('div',{class:'acts'},h('button',{class:'btn s',onclick:()=>csv('sales')},'Exportar vendas (CSV)'),h('button',{class:'btn s',onclick:()=>csv('clients')},'Exportar clientes (CSV)')))}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(view=='cfg')draw()});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('service-worker.js').then(r=>{swr=r}).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl++)return;toast('App atualizado')})}
+draw();
+</script>
+</body>
+</html>
